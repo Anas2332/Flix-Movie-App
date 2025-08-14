@@ -436,26 +436,21 @@ function addCommas(num) {
 
 // Init App
 function init() {
-  switch (global.currentPage) {
-    case "/":
-    case "/index.html":
-      displaySlider();
-      displayPopularMovies();
-      break;
-    case "/shows.html":
-      displayPopularShows();
-      break;
-    case "/movie-details.html":
-      displayMovieDetails();
-      break;
-    case "/tv-details.html":
-      displayShowDetails();
-      break;
-    case "/search.html":
-      search();
-      break;
+  if (global.currentPage === "/" || global.currentPage === "/index.html") {
+    displaySlider();
+    displayPopularMovies();
+  } else if (location.pathname.includes('shows')) {
+    displayPopularShows();
+  } else if (global.currentPage === "/movie-details.html") {
+    displayMovieDetails();
+  } else if (global.currentPage === "/tv-details.html") {
+    displayShowDetails();
+  } else if (global.currentPage === "/search.html") {
+    search();
   }
+
   highlightActiveLink();
 }
+
 
 document.addEventListener("DOMContentLoaded", init);
